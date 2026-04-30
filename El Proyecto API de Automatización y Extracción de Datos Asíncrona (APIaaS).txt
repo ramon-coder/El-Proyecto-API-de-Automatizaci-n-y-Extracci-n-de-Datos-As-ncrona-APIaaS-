@@ -1,0 +1,31 @@
+Imagina que conviertes un script de automatización o un bot (por ejemplo, algo hecho con Playwright o Selenium que llena formularios o extrae datos de una web) en un servicio escalable.
+
+El problema en el mundo real es que la automatización web toma tiempo (abrir el navegador, navegar, esperar que cargue). Si un usuario hace una petición HTTP a tu API, no puedes dejarlo esperando 30 segundos porque la conexión dará timeout. Aquí es donde demuestras tu nivel.
+
+1. Lo básico (El lado Junior)
+Endpoints CRUD: Para registrar "Tareas" de extracción (ej. enviar una URL o los datos de un formulario).
+
+Base de Datos: Para guardar el estado de la tarea (pendiente, en_proceso, completada, fallida) y los resultados obtenidos.
+
+Autenticación: Proteger la API con un token o API Key para que no cualquiera consuma tus recursos.
+
+2. El "Colmillo" Técnico (El lado Pro)
+Este proyecto te obliga a salir del típico patrón de "petición -> base de datos -> respuesta rápida".
+
+Colas de Mensajes (Message Brokers): Aquí entra la magia. En lugar de procesar la automatización de inmediato, la API guarda la tarea en una cola usando Redis o RabbitMQ. Un "Worker" (un proceso en segundo plano) toma la tarea, ejecuta el bot de Playwright y actualiza la base de datos.
+
+Webhooks o WebSockets para la respuesta: Como el usuario no puede esperar la respuesta en la misma petición HTTP, tu sistema le da un task_id. Luego, el usuario puede consultar el estado (Long-polling) o, mejor aún, tu servidor le notifica cuando el bot termina.
+
+Manejo de reintentos (Retries): Si la página destino falla o rechaza la automatización, tu worker debe ser capaz de reintentar la tarea 3 veces antes de marcarla como fallida.
+
+Dockerización Avanzada: Empaquetar una aplicación que usa navegadores headless (sin interfaz gráfica) en un contenedor Docker es un reto excelente que demuestra un dominio real sobre los entornos de despliegue.
+
+Stack Tecnológico Recomendado
+Puedes enfocar esto de dos maneras muy atractivas para el mercado:
+
+El enfoque Python: FastAPI para la API rápida + Celery (junto con Redis) para manejar los workers y las colas + Playwright para la automatización.
+
+El enfoque Java: Spring Boot + RabbitMQ para la mensajería, gestionando la concurrencia de forma robusta.
+
+¿Cómo presentarlo en tu Portfolio?
+"Diseñé y desarrollé una API asíncrona para automatización de flujos web. Implementé un sistema de colas de mensajes para aislar el procesamiento de los bots del servidor web principal, garantizando alta disponibilidad y evitando timeouts en tareas de larga duración. Todo empaquetado y orquestado con Docker."
