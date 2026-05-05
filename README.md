@@ -254,10 +254,30 @@ Para escalar el sistema:
 
 ## Pruebas
 
+### Tests Automatizados
+
 Ejecuta las pruebas con pytest:
 ```bash
 pytest tests/test_api.py -v
 ```
+
+### Interfaz de Pruebas Manuales
+
+Se incluye una interfaz web interactiva para probar la API sin necesidad de herramientas externas:
+
+1. Inicia la API: `uvicorn app.main:app --reload`
+2. Abre en tu navegador: http://localhost:8000/test
+3. Usa la interfaz para crear tareas y monitorear su estado
+
+También puedes acceder a la interfaz desde: `static/test-interface.html`
+
+### Métodos de Testing
+
+| Método | URL | Descripción |
+|--------|-----|-------------|
+| Swagger UI | http://localhost:8000/docs | Documentación interactiva |
+| Interfaz Web | http://localhost:8000/test | Interfaz para pruebas manuales |
+| curl | Terminal | Llamadas HTTP desde consola |
 
 ## Contribuciones
 

@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 
 from app.api.tasks import router as tasks_router
 from app.database import engine
@@ -25,6 +27,15 @@ app.add_middleware(
 
 # Include routers
 app.include_router(tasks_router)
+
+# Serve static files (test interface)
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+
+@app.get("/test")
+async def test_interface():
+    """Serve the test interface"""
+    return FileResponse("static/test-interface.html")
 
 
 @app.get("/")
